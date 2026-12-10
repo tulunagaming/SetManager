@@ -1,0 +1,32 @@
+## Interface: 120107
+## Title: Set Manager
+## Notes: Presets of gear, spec and talent loadout for Mythic+ keys and raid bosses, equipped with one click.
+## Notes-deDE: Presets aus Ausrüstung, Spec und Talentbild für Mythisch+-Schlüssel und Raid-Bosse, mit einem Klick angelegt.
+## Author: Tuluna
+## Version: 1.0.0
+## SavedVariables: SetManagerDB
+## IconTexture: Interface\AddOns\SetManager\Icon
+## X-License: MIT
+## X-Category: Miscellaneous
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+Core.lua
+Presets.lua
+Spiel.lua
+Instanzen.lua
+Raids.lua
+Stil.lua
+Dialoge.lua
+Anlegen.lua
+Werte.lua
+PresetsTab.lua
+RennenTab.lua
+Hilfe.lua
+Leiste.lua
+SetManager.lua
+Minimap.lua
+Settings.lua

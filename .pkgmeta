@@ -1,0 +1,25 @@
+package-as: SetManager
+
+# Bibliotheken für das Minimap-Symbol beim Packen holen statt mitliefern (wow-addons.md Z. 25, PLAN Abschnitt 8).
+# Adressen wie in den .pkgmeta von WeakAuras2 und Plater (gelesen 09.12.2026). Libs/ steht deshalb in .gitignore.
+externals:
+  Libs/LibStub: https://repos.curseforge.com/wow/libstub/trunk
+  Libs/CallbackHandler-1.0: https://repos.curseforge.com/wow/callbackhandler/trunk/CallbackHandler-1.0
+  Libs/LibDataBroker-1.1: https://github.com/tekkub/libdatabroker-1-1
+  Libs/LibDBIcon-1.0: https://repos.curseforge.com/wow/libdbicon-1-0/trunk/LibDBIcon-1.0
+
+enable-nolib-creation: no
+
+# Nur das Addon ins Paket: App (Python), Repo-Dateien, Doku und Bilder bleiben im Repository.
+ignore:
+  - .github
+  - .pkgmeta
+  - .gitignore
+  - .gitattributes
+  - app
+  - docs
+  - README.md
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

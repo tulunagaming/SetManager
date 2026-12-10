@@ -1,0 +1,16 @@
+Set Manager app – third-party notices / Fremdbausteine
+
+SetManager.exe is built with PyInstaller and contains the following third-party software. Each license text is in this folder.
+SetManager.exe wird mit PyInstaller gebaut und enthält folgende Fremdbausteine. Die Lizenztexte liegen in diesem Ordner.
+
+- Python 3.14.2 – PSF License (with bundled components, see python-LICENSE.txt) – https://www.python.org
+- pillow 12.3.0 – MIT-CMU – https://github.com/python-pillow/Pillow – pillow-LICENSE.txt
+- pystray 0.19.5 – GNU Lesser General Public License v3 (LGPLv3) – https://github.com/moses-palmer/pystray – pystray-COPYING-GPL-3.0.txt, pystray-COPYING-LGPL-3.0.txt
+- six 1.17.0 – MIT License – https://github.com/benjaminp/six – six-LICENSE.txt
+
+pystray is licensed under the GNU LGPL v3 (pystray-COPYING-LGPL-3.0.txt; it builds on the GNU GPL v3, pystray-COPYING-GPL-3.0.txt).
+You may replace pystray with a modified version: the complete source code of the Set Manager app and the build file
+SetManager.spec are published with this release; rebuild with PyInstaller after replacing pystray.
+pystray steht unter der GNU LGPL v3 (baut auf der GNU GPL v3 auf). Du darfst pystray durch eine geänderte Fassung ersetzen:
+Der vollständige Quellcode der Set Manager-App und die Bauvorlage SetManager.spec liegen diesem Release bei; nach dem Austausch mit
+PyInstaller neu bauen. pystray source / Quellcode: https://github.com/moses-palmer/pystray

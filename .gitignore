@@ -1,0 +1,7 @@
+# Bibliotheken holt der Packager (externals in .pkgmeta)
+Libs/
+# App: Bauergebnisse
+app/build/
+app/dist/
+__pycache__/
+*.pyc
