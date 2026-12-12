@@ -127,9 +127,18 @@ end
 function W.WertDesPresets(karte, presetId)
     if not presetId then return nil end
     local beste
+    -- Raid-Boss: stufe ist die Kennzahl des Schwierigkeitsgrads (LFR 17 > Mythisch 16), deshalb nach Rang vergleichen wie W.Stufen
+    local rang = ns.Raids and ns.Raids.IstBoss(karte) and ns.Raids.RANG or nil
+    local function Hoeher(a, b)
+        if rang then
+            local ra, rb = rang[a] or 0, rang[b] or 0
+            if ra ~= rb then return ra > rb end
+        end
+        return a > b
+    end
     for _, l in ipairs(W.Laeufe()) do
         if l.karte == karte and l.preset == presetId and not l.veraendert and l.dps then
-            if not beste or l.stufe > beste.stufe then beste = { stufe = l.stufe, dps = l.dps, laeufe = 0 } end
+            if not beste or Hoeher(l.stufe, beste.stufe) then beste = { stufe = l.stufe, dps = l.dps, laeufe = 0 } end
         end
     end
     if not beste then return nil end

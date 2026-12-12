@@ -16,7 +16,8 @@ Optionally, a small Windows app reads your own combat log and shows which preset
 * **One set per specialization:** tick the box and every specialization gets exactly one set – your sets per key stay saved
   and come back when you untick it.
 * **Raid bosses:** all raids of the current season, taken from the Adventure Guide.
-  The entry "General" holds sets that belong to no boss, for example for trash.
+  The entry "General" holds sets that belong to no boss, for example for trash; the key list has the same entry
+  for sets that belong to no dungeon.
 
 ## DPS tab (optional, needs the Set Manager app)
 
@@ -47,7 +48,7 @@ Download: `SetManager.exe` with its checksum and the license texts is attached t
 * No OnUpdate handler and no permanent timer; short timers only while equipping.
 * Protected actions (equipping, switching talents) only from a click and never in combat or in a running key.
 * No slash commands; settings under Options → AddOns → Set Manager.
-* 685 automated checks, each new check tested against a deliberately broken version.
+* 715 automated checks, each new check tested against a deliberately broken version.
 
 ## Feedback
 

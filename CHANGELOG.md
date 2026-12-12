@@ -11,7 +11,7 @@ Set Manager was called KeySet during development.
 - Reminder bar when entering a dungeon with another set than the one chosen for this key.
 - Option "One set per specialization" – sets per key stay saved and come back when it is turned off.
 - Raid bosses of the current season (The Venomous Abyss, The Unbinding of Kith'ix, The Tidebound Grotto) from the Adventure Guide.
-- Raid entry "General" for sets that belong to no boss (for example trash).
+- Entry "General" for raids and for keys: sets that belong to no boss or dungeon (for example trash).
 - DPS tab: all levels of a key (or difficulties of a boss) below each other, benchmark per level, own key/boss selection.
 - Help tab, error report to copy, size slider, minimap button; English and German.
 

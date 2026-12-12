@@ -22,6 +22,7 @@ end
 local M = {}
 ns.Menue = M
 local menue, faenger, zeilen = nil, nil, {}
+local mess                                   -- unsichtbarer Text zum Ausmessen der Eintragsbreite (M.Zeige)
 local eintraege, oben = {}, 1
 
 local function Schliesse()
@@ -123,6 +124,19 @@ function M.Zeige(anker, aufbau)
     aufbau(anker, root)
     M.letzte = eintraege
     local breite = math.max(anker and anker.GetWidth and anker:GetWidth() or 0, 220)
+    -- so breit wie der längste Eintrag, damit keine Zeile umbricht (Autor 11.12.2026: „bitte breiter damit kein umbruch passiert“);
+    -- 40 = Ränder links/rechts (4 + 4), Haken (22), Textabstand rechts (4) und etwas Luft; nie breiter als der Bildschirm
+    if not mess then
+        mess = St.Text(menue, "GameFontHighlightSmall", "")
+        if mess.Hide then mess:Hide() end
+    end
+    for _, e in ipairs(eintraege) do
+        mess:SetText(e.text or "")
+        local w = (mess.GetUnboundedStringWidth and mess:GetUnboundedStringWidth()) or (mess.GetStringWidth and mess:GetStringWidth()) or 0
+        if type(w) == "number" and w + 40 > breite then breite = math.ceil(w) + 40 end
+    end
+    local schirm = type(UIParent) == "table" and UIParent.GetWidth and tonumber(UIParent:GetWidth()) or nil
+    if schirm and schirm > 260 and breite > schirm - 40 then breite = schirm - 40 end
     menue:SetWidth(breite)
     menue:ClearAllPoints()
     if anker then menue:SetPoint("TOPLEFT", anker, "BOTTOMLEFT", 0, -2) else menue:SetPoint("CENTER") end

@@ -25,6 +25,27 @@ local function Kurzform(karte, name)
 end
 I.Kurzform = Kurzform
 
+-- Allgemeines Ziel ohne Dungeon (Entscheidung Nr. 22, Autor 11.12.2026: „bitte auch algemein für m+ einmal anlegen“), gebaut wie
+-- R.ALLGEMEIN beim Schlachtzug: ein fester positiver Schlüssel weit über den Schlüsselkarten des Spiels (dreistellig). Positiv,
+-- damit er als „Schlüssel“ gilt (Raids.IstBoss: karte < 0). Kein Lauf im Log trägt ihn, deshalb gibt es dafür keine Werte. Er
+-- steht bewusst nicht in I.Liste(): DPS-Reiter, Leiste und die Zuordnung nach Kürzel (Presets.InstanzAusNamen) kennen ihn nicht.
+I.ALLGEMEIN = {
+    { karte = 800001, de = "Allgemein", en = "General" },
+}
+local function Sprache()
+    local l = GetLocale and GetLocale() or "deDE"
+    return l == "deDE" and "de" or "en"
+end
+function I.Allgemein()
+    local s, erg = Sprache(), {}
+    for _, a in ipairs(I.ALLGEMEIN) do erg[#erg + 1] = { karte = a.karte, name = a[s] } end
+    return erg
+end
+function I.IstAllgemein(karte)
+    for _, a in ipairs(I.ALLGEMEIN) do if a.karte == karte then return a[Sprache()] end end
+    return nil
+end
+
 -- { { karte, name, kurz }, ... } sortiert nach Namen; leer, solange das Spiel die Liste noch nicht liefert.
 function I.Liste()
     local liste = {}
@@ -41,6 +62,8 @@ end
 -- Kürzel einer Schlüsselkarte für Beschriftungen (auch außerhalb der aktuellen Dungeonliste)
 function I.Kurz(karte)
     if ns.Raids and ns.Raids.IstBoss(karte) then return ns.Raids.Kurz(karte) or ("#" .. tostring(karte)) end
+    local allgemein = I.IstAllgemein(karte)
+    if allgemein then return allgemein end
     for _, e in ipairs(I.Liste()) do
         if e.karte == karte then return e.kurz end
     end
@@ -49,6 +72,8 @@ end
 
 function I.Name(karte)
     if ns.Raids and ns.Raids.IstBoss(karte) then return ns.Raids.Name(karte) end   -- Raid-Boss (Raids.lua, Entscheidung Nr. 6/7)
+    local allgemein = I.IstAllgemein(karte)
+    if allgemein then return allgemein .. " (" .. (Sprache() == "de" and "Schlüssel" or "Key") .. ")" end
     for _, e in ipairs(I.Liste()) do
         if e.karte == karte then return e.kurz .. " · " .. e.name end
     end

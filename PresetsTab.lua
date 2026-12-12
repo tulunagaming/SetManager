@@ -37,6 +37,7 @@ ns.Englisch({
     [": Gegenstand nicht mehr vorhanden"] = ": item no longer present",
     ["Talentbild wurde geändert"] = "Talent loadout was changed",
     ["Allgemein: keine Werte (gehört zu keinem Boss)"] = "General: no values (not tied to a boss)",
+    ["Allgemein: keine Werte (gehört zu keinem Dungeon)"] = "General: no values (not tied to a dungeon)",
     ["Talentbild gibt es nicht mehr"] = "Talent loadout no longer exists",
     ["„%s“:\n"] = "\"%s\":\n",
     [" Für einen anderen Spec vorbereitet: Talentbild „keins – Talente nicht ändern“; „Anlegen“ wechselt den Spec."] =
@@ -65,7 +66,7 @@ ns.Englisch({
     ["Für diese Instanz ist noch kein Preset gewählt – im Klappmenü „Preset“ wählen."] =
         "No preset chosen for this dungeon yet – pick one in the \"Preset\" menu.",
     ["keins (Talente weichen ab)"] = "none (talents differ)", ["Talentbild · angewendet: "] = "Talent loadout · active: ",
-    ["Diese Instanz: Stufe %d · Bestwert %s DPS (%s)"] = "This dungeon: level %d · best %s DPS (%s)",
+    ["Diese Instanz: %s · Bestwert %s DPS (%s)"] = "This dungeon: %s · best %s DPS (%s)",
     ["1 Lauf"] = "1 run", [" Läufe"] = " runs",
     ["Diese Instanz: Wert noch nicht vorhanden – so bekommst du Werte"] = "This dungeon: no value yet – how to get values",
     ["Ein Set je Spec"] = "One set per spec", ["(leer)"] = "(empty)", ["Set für %s"] = "Set for %s",
@@ -144,7 +145,9 @@ T.AnsichtSpec = AnsichtSpec
 -- Beschriftung einer Instanz mit der Zahl ihrer Presets für den Spec der Ansicht, bei 0 ohne Zahl (Autor 05.12.2026, „wo (1)?“)
 local function InstanzText(k)
     -- Raid-Boss: nur der Bossname (der Raid steht im Menü als Überschrift)
-    local name = (k == P.OHNE and L"Ohne Instanz") or (ns.Raids.IstBoss(k) and ns.Raids.Kurz(k)) or ns.Instanzen.Name(k) or ("Dungeon " .. k)
+    -- „Allgemein“ (Schlüssel, Instanzen.lua I.ALLGEMEIN): nur das Wort, die Art steht im Feld daneben
+    local name = (k == P.OHNE and L"Ohne Instanz") or (ns.Raids.IstBoss(k) and ns.Raids.Kurz(k)) or ns.Instanzen.IstAllgemein(k)
+        or ns.Instanzen.Name(k) or ("Dungeon " .. k)
     local n = P.Zahl(k, AnsichtSpec())
     return name .. (n > 0 and (" (" .. n .. ")") or "")
 end
@@ -154,6 +157,7 @@ T.InstanzText = InstanzText
 local function AllePresets()
     local reihenfolge = {}
     for i, e in ipairs(ns.Instanzen.Liste()) do reihenfolge[e.karte] = i end
+    for _, a in ipairs(ns.Instanzen.Allgemein()) do reihenfolge[a.karte] = 0 end     -- wie im Dungeonmenü: vor den Dungeons
     return P.AlleDesSpecs(AnsichtSpec(), reihenfolge)
 end
 T.AllePresets = AllePresets
@@ -538,6 +542,15 @@ function T.Baue(page, breite)
                 end
                 return
             end
+            -- Schlüssel: ein Eintrag „Allgemein“ über den Dungeons, an keinen Dungeon gebunden (Instanzen.lua, I.ALLGEMEIN, Nr. 22)
+            for _, a in ipairs(ns.Instanzen.Allgemein()) do
+                local k = a.karte
+                root:CreateRadio(InstanzText(k), function() return DB().karte == k end, function()
+                    DB().karte = k
+                    T.Aktualisieren()
+                    T.PruefeSchloss()
+                end)
+            end
             local eintraege = ns.Instanzen.Liste()
             -- „Ohne Instanz“ nur, wenn es dort Presets gibt oder es gerade gewählt ist
             if P.Zahl(P.OHNE, AnsichtSpec()) > 0 or DB().karte == P.OHNE then eintraege[#eintraege + 1] = { karte = P.OHNE } end
@@ -826,10 +839,13 @@ function T.Aktualisieren()
             end
         elseif gewaehlt and k and ns.Raids.IstAllgemein(k) then
             text = L"Allgemein: keine Werte (gehört zu keinem Boss)"
+        elseif gewaehlt and k and ns.Instanzen.IstAllgemein(k) then
+            text = L"Allgemein: keine Werte (gehört zu keinem Dungeon)"
         elseif gewaehlt and k then
             local w = ns.Werte.WertDesPresets(k, gewaehlt.id)
             if w then
-                text = string.format(L"Diese Instanz: Stufe %d · Bestwert %s DPS (%s)", w.stufe, ns.Stil.KurzZahl(w.dps),
+                -- Raid-Boss: Schwierigkeitsgrad beim Namen („Heroisch“) statt seiner Kennzahl („Stufe 15“), wie im DPS-Reiter
+                text = string.format(L"Diese Instanz: %s · Bestwert %s DPS (%s)", ns.Werte.StufeText(k, w.stufe), ns.Stil.KurzZahl(w.dps),
                     w.laeufe == 1 and L"1 Lauf" or (w.laeufe .. L" Läufe"))
                 T.wertKnopf.voll = ns.Stil.VollZahl(w.dps) .. " DPS"
             else
