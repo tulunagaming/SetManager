@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] – 2026-12-10 – first release
+## [1.0.0] – 2026-12-13 – first release
 
 Set Manager was called KeySet during development.
 
